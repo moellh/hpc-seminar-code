@@ -51,19 +51,38 @@ cmake_install.cmake
 Makefile
 install_manifest.txt
 compile_commands.json
+!**/CMakeLists.txt
 
 # Temporary files
 *.tmp
 *.log
 *.bak
 *.swp
+*.swo
+*~
 
 # vcpkg
 vcpkg_installed/
-
 # debug information files
 *.dwo
 
 # test output & cache
 Testing/
 .cache/
+
+# Build
+build/
+*.o
+*.obj
+*.exe
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
