@@ -86,3 +86,9 @@ __pycache__/
 *.pyo
 .venv/
 venv/
+
+# Large profiler artifacts
+results/profiling/raw-runs/
+*.ncu-rep
+*.nsys-rep
+*.sqlite

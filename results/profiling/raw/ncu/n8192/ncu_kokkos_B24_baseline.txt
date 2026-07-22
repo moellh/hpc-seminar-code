@@ -1,0 +1,4 @@
+Kokkos Bench 8192x8192x8192  (1 warmup + 3 timed runs)
+Mode        Time(ms)  sdv_time  GFLOP/s   sdv_gflops
+----------  --------  --------  --------  ----------
+TILE=24    1304.328    0.0351     843.0       0.0

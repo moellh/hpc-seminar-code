@@ -1,0 +1,4 @@
+CUDA Bench 4096x4096x4096  (1 warmup + 3 timed runs)
+Mode        Time(ms)  sdv_time  GFLOP/s   sdv_gflops
+----------  --------  --------  --------  ----------
+TILE=8     138.232    0.4224     994.3       3.0

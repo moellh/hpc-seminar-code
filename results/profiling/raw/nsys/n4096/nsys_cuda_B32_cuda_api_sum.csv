@@ -1,0 +1,14 @@
+Generating SQLite file results/profiling/nsys-a30-n4096-20260717/nsys_cuda_B32.sqlite from results/profiling/nsys-a30-n4096-20260717/nsys_cuda_B32.nsys-rep
+Processing [results/profiling/nsys-a30-n4096-20260717/nsys_cuda_B32.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+50.0,104244493,3,34748164.3,88421.0,73842,104082230,60045062.7,cudaMalloc
+44.1,91976993,1,91976993.0,91976993.0,91976993,91976993,0.0,cudaEventSynchronize
+5.5,11390756,2,5695378.0,5695378.0,5647077,5743679,68307.9,cudaMemcpy
+0.3,592829,3,197609.7,127652.0,120932,344245,127034.4,cudaFree
+0.1,226094,1,226094.0,226094.0,226094,226094,0.0,cudaLaunchKernel
+0.0,25990,2,12995.0,12995.0,4020,21970,12692.6,cudaEventRecord
+0.0,25041,2,12520.5,12520.5,570,24471,16900.6,cudaEventCreate
+0.0,21570,1,21570.0,21570.0,21570,21570,0.0,cudaDeviceSynchronize
+0.0,3840,2,1920.0,1920.0,270,3570,2333.5,cudaEventDestroy
+0.0,1269,1,1269.0,1269.0,1269,1269,0.0,cuModuleGetLoadingMode
+

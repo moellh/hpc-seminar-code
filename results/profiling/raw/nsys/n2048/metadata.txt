@@ -1,0 +1,15 @@
+timestamp=2026-07-17T23:54:37+02:00
+host=simcl1n2
+slurm_job_id=46491
+n=2048
+tiles=8 12 16 24 32
+models=cuda sycl kokkos
+experiment_commit=f2b22294a37874ce796ecb22800c1783091b163d
+
+name, uuid, compute_cap, memory.total [MiB], driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]
+NVIDIA A30, GPU-e0e34a27-2c21-849c-987b-184b7de6aaa5, 8.0, 24576 MiB, 580.159.03, P0, 210 MHz, 1215 MHz, 165.00 W
+
+NVIDIA Nsight Systems version 2023.2.3.1004-33186433v0
+
+Currently Loaded Modulefiles:
+ 1) cuda/12.2.2   2) cmake/4.0.2  

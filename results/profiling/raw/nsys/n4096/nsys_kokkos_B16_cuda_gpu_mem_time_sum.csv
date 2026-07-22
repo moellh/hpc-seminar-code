@@ -1,0 +1,7 @@
+Generating SQLite file results/profiling/nsys-a30-n4096-20260717/nsys_kokkos_B16.sqlite from results/profiling/nsys-a30-n4096-20260717/nsys_kokkos_B16.nsys-rep
+Processing [results/profiling/nsys-a30-n4096-20260717/nsys_kokkos_B16.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+97.6,446532,5,89306.4,146754.0,1568,148737,79732.7,[CUDA memset]
+1.9,8864,8,1108.0,1120.0,896,1536,207.3,[CUDA memcpy HtoD]
+0.5,2272,1,2272.0,2272.0,2272,2272,0.0,[CUDA memcpy DtoH]
+

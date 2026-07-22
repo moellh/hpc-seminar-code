@@ -24,7 +24,7 @@ INNER=$5
 # Machine identification
 MACHINE=$(hostname -s)
 case "$MACHINE" in
-    simcl1n2) GPU="NVIDIA A30" ;;
+    simcl1n1|simcl1n2) GPU="NVIDIA A30" ;;
     simcl1n3) GPU="AMD MI210" ;;
     d3-g2-c1-xlarge-us-e1|intel-server) GPU="Intel Max 1100" ;;
     *) GPU="Unknown" ;;
@@ -36,7 +36,7 @@ BIN=""
 EXTRA_ENV=""
 
 case "$MACHINE" in
-    simcl1n2)  # A30
+    simcl1n1|simcl1n2)  # A30
         case "$MODEL" in
             cuda)
                 BIN="$REPODIR/build-cuda/cuda_bench_tiles"
@@ -99,26 +99,48 @@ if [ ! -f "$CSV" ]; then
     echo "machine,gpu,programming_model,matrix_size,tile_size,warmup,inner_runs,outer_runs,time_ms,gflops,time_std_ms,gflops_std" > "$CSV"
 fi
 
-# Run binary and parse output
+# Run binary & show failures
+set +e
 if [ -n "$EXTRA_ENV" ]; then
-    OUTPUT=$(env $EXTRA_ENV "$BIN" "$SIZE" "$SIZE" "$SIZE" "$WARMUP" "$INNER" "$TILE" 2>/dev/null) || true
+    OUTPUT=$(env $EXTRA_ENV "$BIN" "$SIZE" "$SIZE" "$SIZE" "$WARMUP" "$INNER" "$TILE" 2>&1)
+    STATUS=$?
 else
-    OUTPUT=$("$BIN" "$SIZE" "$SIZE" "$SIZE" "$WARMUP" "$INNER" "$TILE" 2>/dev/null) || true
+    OUTPUT=$("$BIN" "$SIZE" "$SIZE" "$SIZE" "$WARMUP" "$INNER" "$TILE" 2>&1)
+    STATUS=$?
 fi
-LINE=$(echo "$OUTPUT" | tail -1 || true)
+set -e
+
+if [ "$STATUS" -ne 0 ]; then
+    printf '%s\n' "$OUTPUT" >&2
+    echo "ERROR: $MODEL benchmark exited with status $STATUS" >&2
+    exit "$STATUS"
+fi
+
+LINE=$(printf '%s\n' "$OUTPUT" | tail -1)
 
 # Parse: mode time_ms time_std gflops gflops_std
-read -r _ TIME_MS TIME_STD GFLOPS GFLOPS_STD <<< "$LINE"
-GFLOPS=${GFLOPS:-0}
-GFLOPS_STD=${GFLOPS_STD:-0}
-TIME_STD=${TIME_STD:-0}
+if ! read -r MODE TIME_MS TIME_STD GFLOPS GFLOPS_STD <<< "$LINE"; then
+    printf '%s\n' "$OUTPUT" >&2
+    echo "ERROR: Could not parse benchmark output" >&2
+    exit 1
+fi
 
-# Handle nan/inf -> 0
+# Normalize non-finite benchmark values before validating numeric fields.
 sanitize() { case "$1" in nan|-nan|NaN|-NaN|inf|-inf|Inf|-Inf) echo 0 ;; *) echo "$1" ;; esac; }
 TIME_MS=$(sanitize "$TIME_MS")
 TIME_STD=$(sanitize "$TIME_STD")
 GFLOPS=$(sanitize "$GFLOPS")
 GFLOPS_STD=$(sanitize "$GFLOPS_STD")
+
+if [[ "$MODE" != TILE=* ]] ||
+   [[ ! "$TIME_MS" =~ ^[0-9]+([.][0-9]+)?$ ]] ||
+   [[ ! "$TIME_STD" =~ ^[0-9]+([.][0-9]+)?$ ]] ||
+   [[ ! "$GFLOPS" =~ ^[0-9]+([.][0-9]+)?$ ]] ||
+   [[ ! "$GFLOPS_STD" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+    printf '%s\n' "$OUTPUT" >&2
+    echo "ERROR: Unexpected benchmark result line: $LINE" >&2
+    exit 1
+fi
 
 # Append CSV row
 echo "$MACHINE,$GPU,$MODEL_LABEL,$SIZE,$TILE,$WARMUP,$INNER,1,$TIME_MS,$GFLOPS,$TIME_STD,$GFLOPS_STD" >> "$CSV"

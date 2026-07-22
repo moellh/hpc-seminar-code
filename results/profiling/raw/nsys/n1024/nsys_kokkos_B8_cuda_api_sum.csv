@@ -1,0 +1,23 @@
+Generating SQLite file /data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n1024/nsys_kokkos_B8.sqlite from /data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n1024/nsys_kokkos_B8.nsys-rep
+Processing [/data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n1024/nsys_kokkos_B8.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+53.0,4039430,5,807886.0,28801.0,3600,3947718,1755261.2,cudaDeviceSynchronize
+12.7,970014,1,970014.0,970014.0,970014,970014,0.0,cudaGetDeviceProperties_v2_v12000
+11.4,871653,2,435826.5,435826.5,2590,869063,612688.9,cudaHostAlloc
+5.4,409697,9,45521.9,71201.0,180,90762,41417.1,cudaMalloc
+5.1,392197,3,130732.3,3801.0,2710,385686,220797.0,cudaFreeHost
+4.9,375246,8,46905.8,61275.5,1840,93871,38786.7,cudaFree
+2.9,219733,5,43946.6,7170.0,4120,187423,80373.4,cudaLaunchKernel
+1.3,96012,4,24003.0,8850.0,7661,70651,31105.8,cudaMemcpyToSymbol
+1.1,87501,7,12500.1,7830.0,1300,21411,8353.1,cudaStreamSynchronize
+0.7,53090,2,26545.0,26545.0,25900,27190,912.2,cudaMemcpy
+0.6,42510,2,21255.0,21255.0,5640,36870,22082.9,cudaStreamCreate
+0.3,20861,3,6953.7,6920.0,6350,7591,621.2,cudaMemsetAsync
+0.2,16160,3,5386.7,4900.0,4360,6900,1338.1,cudaMemcpyAsync
+0.2,12670,2,6335.0,6335.0,3770,8900,3627.5,cudaMemset
+0.1,8680,2,4340.0,4340.0,3560,5120,1103.1,cudaStreamDestroy
+0.1,6520,1,6520.0,6520.0,6520,6520,0.0,cudaMallocHost
+0.0,2010,1,2010.0,2010.0,2010,2010,0.0,cudaEventCreateWithFlags
+0.0,1800,1,1800.0,1800.0,1800,1800,0.0,cudaEventDestroy
+0.0,1120,1,1120.0,1120.0,1120,1120,0.0,cuModuleGetLoadingMode
+

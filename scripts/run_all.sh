@@ -30,7 +30,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 # Programming models for this machine
 MACHINE=$(hostname -s)
 case "$MACHINE" in
-    simcl1n2)        MODELS="cuda kokkos sycl" ;;
+    simcl1n1|simcl1n2) MODELS="cuda kokkos sycl" ;;
     simcl1n3)        MODELS="kokkos sycl" ;;
     d3-g2-c1-xlarge-us-e1|intel-server) MODELS="kokkos sycl" ;;
     *) echo "Unknown machine: $MACHINE" >&2; exit 1 ;;

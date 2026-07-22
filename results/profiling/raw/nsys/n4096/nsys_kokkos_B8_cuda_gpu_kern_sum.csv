@@ -1,0 +1,9 @@
+Generating SQLite file /data/scratch/mllmanhk/smhpc-experiment/results/profiling/nsys-a30-n4096-20260717/nsys_kokkos_B8.sqlite from /data/scratch/mllmanhk/smhpc-experiment/results/profiling/nsys-a30-n4096-20260717/nsys_kokkos_B8.nsys-rep
+Processing [/data/scratch/mllmanhk/smhpc-experiment/results/profiling/nsys-a30-n4096-20260717/nsys_kokkos_B8.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+99.8,164907863,1,164907863.0,164907863.0,164907863,164907863,0.0,"void Kokkos::Impl::cuda_parallel_launch_local_memory<Kokkos::Impl::ParallelFor<TiledFunctor<(int)8>, Kokkos::TeamPolicy<>, Kokkos::Cuda>>(T1)"
+0.1,160034,1,160034.0,160034.0,160034,160034,0.0,"void Kokkos::Impl::cuda_parallel_launch_local_memory<Kokkos::Impl::ParallelFor<main::[lambda(int) (instance 1)], Kokkos::RangePolicy<Kokkos::Cuda>, Kokkos::Cuda>>(T1)"
+0.1,159777,1,159777.0,159777.0,159777,159777,0.0,"void Kokkos::Impl::cuda_parallel_launch_local_memory<Kokkos::Impl::ParallelFor<main::[lambda(int) (instance 2)], Kokkos::RangePolicy<Kokkos::Cuda>, Kokkos::Cuda>>(T1)"
+0.0,23616,1,23616.0,23616.0,23616,23616,0.0,desul::<unnamed>::init_lock_arrays_cuda_kernel()
+0.0,1728,1,1728.0,1728.0,1728,1728,0.0,Kokkos::Impl::<unnamed>::query_cuda_kernel_arch(int *)
+

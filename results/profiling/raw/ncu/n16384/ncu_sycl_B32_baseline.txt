@@ -1,0 +1,4 @@
+SYCL Bench 16384x16384x16384  (1 warmup + 3 timed runs)
+Mode        Time(ms)  sdv_time  GFLOP/s   sdv_gflops
+----------  --------  --------  --------  ----------
+TILE=32    8501.512    0.2725    1034.7       0.0

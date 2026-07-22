@@ -1,0 +1,7 @@
+Generating SQLite file /data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n8192/nsys_kokkos_B12.sqlite from /data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n8192/nsys_kokkos_B12.nsys-rep
+Processing [/data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n8192/nsys_kokkos_B12.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_gpu_mem_size_sum.py]... 
+Total (MB),Count,Avg (MB),Med (MB),Min (MB),Max (MB),StdDev (MB),Operation
+1611.080,5,322.216,536.871,0.008,536.871,293.928,[CUDA memset]
+0.000,8,0.000,0.000,0.000,0.000,0.000,[CUDA memcpy HtoD]
+0.000,1,0.000,0.000,0.000,0.000,0.000,[CUDA memcpy DtoH]
+

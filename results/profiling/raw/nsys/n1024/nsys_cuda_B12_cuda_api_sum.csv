@@ -1,0 +1,14 @@
+Generating SQLite file /data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n1024/nsys_cuda_B12.sqlite from /data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n1024/nsys_cuda_B12.nsys-rep
+Processing [/data/scratch/mllmanhk/smhpc-experiment/results/profiling/a30-exhaustive-20260717/nsys-n1024/nsys_cuda_B12.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+96.9,131188175,3,43729391.7,75331.0,63581,131049263,75621227.1,cudaMalloc
+2.1,2879522,1,2879522.0,2879522.0,2879522,2879522,0.0,cudaEventSynchronize
+0.6,834432,2,417216.0,417216.0,400616,433816,23475.9,cudaMemcpy
+0.2,249704,3,83234.7,67111.0,60101,122492,34178.0,cudaFree
+0.1,159793,1,159793.0,159793.0,159793,159793,0.0,cudaLaunchKernel
+0.0,41811,1,41811.0,41811.0,41811,41811,0.0,cudaDeviceSynchronize
+0.0,19500,2,9750.0,9750.0,3060,16440,9461.1,cudaEventRecord
+0.0,17650,2,8825.0,8825.0,540,17110,11716.8,cudaEventCreate
+0.0,1470,2,735.0,735.0,530,940,289.9,cudaEventDestroy
+0.0,1420,1,1420.0,1420.0,1420,1420,0.0,cuModuleGetLoadingMode
+

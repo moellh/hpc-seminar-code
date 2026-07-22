@@ -1,0 +1,5 @@
+Generating SQLite file /data/scratch/mllmanhk/smhpc-experiment/results/profiling/nsys-a30-n16384-20260717/nsys_sycl_B32.sqlite from /data/scratch/mllmanhk/smhpc-experiment/results/profiling/nsys-a30-n16384-20260717/nsys_sycl_B32.nsys-rep
+Processing [/data/scratch/mllmanhk/smhpc-experiment/results/profiling/nsys-a30-n16384-20260717/nsys_sycl_B32.sqlite] with [/import/local.ubuntu/sw/cuda/cuda-12.2.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+100.0,8532971412,1,8532971412.0,8532971412.0,8532971412,8532971412,0.0,"void __acpp_kernel<BenchResult bench_tiled<(int)32>(hipsycl::sycl::queue &, int, int, int, double *, double *, double *, int, int)::[lambda() (instance 1)]::operator ()() const::[lambda(hipsycl::sycl::handler &) (instance 1)]::operator ()(hipsycl::sycl::handler &) const::[lambda(hipsycl::sycl::nd_item<(int)2>) (instance 1)]>()"
+
