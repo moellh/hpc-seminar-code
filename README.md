@@ -11,6 +11,22 @@ Code for reproducing experiments in:
     - **Square Tiles**: 8, 12, 16, 24, 32 per dimension.
 - **Matrix Sizes**: 1024, 2048, 4096, 8192, 16384
 
+## Paper and Slides
+
+- **Paper** (LNCS format, 13 pages): [`docs/paper.pdf`](docs/paper.pdf)
+- **Slides** of the seminar talk (July 2026): [`docs/slides.pdf`](docs/slides.pdf)
+
+Seminar paper in the Modern HPC seminar at IPVS, University of Stuttgart, summer semester 2026.
+
+> GPU software that targets several accelerator vendors must provide portable source code while maintaining useful performance on each device.
+> This paper investigates this challenge using double-precision (FP64) tiled matrix multiplication implemented with the portable programming models SYCL (AdaptiveCpp) and Kokkos, with CUDA as the native representative.
+> Five matrix sizes and five tile sizes are tested on an NVIDIA A30.
+> The portable implementations also run on an AMD MI210 and Intel Max 1100.
+> For 16384×16384 matrices, CUDA reaches 28.9% of the A30's vector FP64 peak, compared with 20.7% for AdaptiveCpp and 20.9% for Kokkos.
+> AdaptiveCpp exceeds Kokkos by 18.5% on the MI210 and by a factor of 1.79 on the Max 1100.
+> At the same size, their performance-portability scores with a separately tuned tile on every GPU are 13.51% and 9.97%, respectively.
+> These results show that both framework choice and the transfer of tuning parameters affect performance portability on the tested hardware.
+
 ## Structure
 
 > Scripts may need adaptation when used by other users and systems, since some variables are hardcoded to my environment.
